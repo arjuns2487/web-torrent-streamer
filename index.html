@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MKV Web Player</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0d0d0f;
+      color: #e4e4e7;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      gap: 14px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .stage {
+      position: relative;
+      width: min(92vw, 1100px);
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    canvas, #sub-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    #sub-overlay {
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5%;
+      text-align: center;
+      font-size: clamp(16px, 2.2vw, 28px);
+      text-shadow: 0 2px 4px #000, 0 0 8px #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>MKV Video: <input type="file" id="mkv-input" accept=".mkv,.webm,.mp4" /></label>
+    <label>Custom Subtitle (.ass/.srt/.vtt): <input type="file" id="sub-input" accept=".ass,.ssa,.srt,.vtt" /></label>
+    <button id="play-pause" disabled>Pause</button>
+    <span id="status">Select an .mkv file to test</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="video-canvas"></canvas>
+    <div id="sub-overlay"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
