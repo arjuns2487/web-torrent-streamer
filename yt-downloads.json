@@ -1,0 +1,22 @@
+[
+  {
+    "id": "085c64a5",
+    "url": "https://www.youtube.com/watch?v=qy2FlFQecd8",
+    "kind": "video",
+    "selector": "bestvideo[height<=480]+bestaudio/best[height<=480]/best",
+    "audioFormat": "mp3",
+    "title": "yt-085c64a5-I Built a 25,000-Disc Netflix You Can Use for Free.mp4",
+    "extractor": "Youtube",
+    "duration": 481,
+    "thumbnail": "https://i.ytimg.com/vi_webp/qy2FlFQecd8/maxresdefault.webp",
+    "status": "done",
+    "progress": 100,
+    "speedText": "",
+    "etaText": "",
+    "filePath": "D:\\mkv-web-player\\torrents-data\\yt-085c64a5-I Built a 25,000-Disc Netflix You Can Use for Free.mp4",
+    "fileName": "yt-085c64a5-I Built a 25,000-Disc Netflix You Can Use for Free.mp4",
+    "size": 19196548,
+    "error": null,
+    "createdAt": 1797624797401
+  }
+]

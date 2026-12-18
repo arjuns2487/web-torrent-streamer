@@ -1,66 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>MKV Web Player</title>
-  <style>
-    body {
-      margin: 0;
-      background: #0d0d0f;
-      color: #e4e4e7;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      gap: 14px;
-    }
-    .controls {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .stage {
-      position: relative;
-      width: min(92vw, 1100px);
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    canvas, #sub-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    #sub-overlay {
-      pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 5%;
-      text-align: center;
-      font-size: clamp(16px, 2.2vw, 28px);
-      text-shadow: 0 2px 4px #000, 0 0 8px #000;
-    }
-  </style>
-</head>
-<body>
-  <div class="controls">
-    <label>MKV Video: <input type="file" id="mkv-input" accept=".mkv,.webm,.mp4" /></label>
-    <label>Custom Subtitle (.ass/.srt/.vtt): <input type="file" id="sub-input" accept=".ass,.ssa,.srt,.vtt" /></label>
-    <button id="play-pause" disabled>Pause</button>
-    <span id="status">Select an .mkv file to test</span>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TORRSTREAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-  <div class="stage" id="stage">
-    <canvas id="video-canvas"></canvas>
-    <div id="sub-overlay"></div>
-  </div>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #05070a;
+        color: #ffffff;
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+      }
 
-  <script type="module" src="/src/main.js"></script>
-</body>
+      .pixel-heading {
+        font-family: 'Press Start 2P', ui-monospace, monospace;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+      }
+
+      /* Custom range slider for the player seek bar */
+      .pixel-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        background: rgba(1, 229, 239, 0.22);
+        border: 1px solid rgba(1, 229, 239, 0.45);
+        outline: none;
+        cursor: pointer;
+      }
+
+      .pixel-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        background: #a5fb48;
+        border: 1px solid #05070a;
+        cursor: pointer;
+      }
+
+      .pixel-slider::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        background: #a5fb48;
+        border: 1px solid #05070a;
+        border-radius: 0;
+        cursor: pointer;
+      }
+
+      /* Remove distracting borders and glows when the video stage enters fullscreen */
+      #stage:fullscreen,
+      #stage:-webkit-full-screen {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #05070a !important;
+      }
+
+      /* Subtle dark scrollbars */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #05070a;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #0b2a30;
+        border: 1px solid rgba(1, 229, 239, 0.25);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(1, 229, 239, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <div id="sub-overlay"></div>
+      </div>
+      <div id="status">Ready.</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
